@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorted - WhatsApp Booking on Autopilot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Nav */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #25D366;
+        }
+
+        .nav-cta {
+            background: #25D366;
+            color: #0a0a0a;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px 60px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(37, 211, 102, 0.1);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            color: #25D366;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            color: #25D366;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #888;
+            max-width: 550px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: #0a0a0a;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Phone mockup */
+        .phone-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 40px 80px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .phone {
+            background: #1a1a1a;
+            border-radius: 40px;
+            border: 3px solid #333;
+            padding: 20px;
+            width: 340px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .phone-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #333;
+            margin-bottom: 16px;
+        }
+
+        .phone-avatar {
+            width: 40px;
+            height: 40px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: #0a0a0a;
+        }
+
+        .phone-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .phone-sub {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .chat {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .msg-out {
+            align-self: flex-end;
+            background: #005c4b;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg-in {
+            align-self: flex-start;
+            background: #262626;
+            border-bottom-left-radius: 4px;
+        }
+
+        /* How it works */
+        .how {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .how h2 {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 60px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 20px;
+            padding: 36px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .step:hover {
+            border-color: #25D366;
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(37, 211, 102, 0.1);
+            color: #25D366;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            color: #888;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Benefits */
+        .benefits {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 60px;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .benefit {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .benefit-icon {
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+
+        .benefit h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .benefit p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Testimonial */
+        .testimonial {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .testimonial blockquote {
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .testimonial cite {
+            color: #888;
+            font-style: normal;
+            font-size: 15px;
+        }
+
+        .stars {
+            color: #f5a623;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        /* Pricing */
+        .pricing {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .pricing h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .pricing .sub {
+            color: #888;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .price-card {
+            background: #111;
+            border: 2px solid #25D366;
+            border-radius: 24px;
+            padding: 40px;
+        }
+
+        .price {
+            font-size: 56px;
+            font-weight: 800;
+            color: #25D366;
+        }
+
+        .price-period {
+            color: #888;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .price-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .price-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #222;
+            font-size: 15px;
+            color: #ccc;
+        }
+
+        .price-features li:before {
+            content: "// ";
+            color: #25D366;
+            font-weight: 700;
+        }
+
+        .price-cta {
+            display: inline-block;
+            background: #25D366;
+            color: #0a0a0a;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .price-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #444;
+            font-size: 14px;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        footer a {
+            color: #25D366;
+            text-decoration: none;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            nav { padding: 16px 20px; }
+            .hero { padding: 40px 20px 40px; }
+            .hero p { font-size: 16px; }
+            .phone-section { padding: 20px; }
+            .phone { width: 100%; }
+            .how, .benefits, .pricing, .testimonial { padding: 60px 20px; }
+            .steps { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">sorted.</div>
+        <a href="https://wa.me/353896161059?text=Hey%2C%20I%27m%20interested%20in%20Sorted%20for%20my%20business" class="nav-cta" target="_blank" rel="noopener">Get Started</a>
+    </nav>
+
+    <section class="hero">
+        <div class="badge">WhatsApp Booking on Autopilot</div>
+        <h1>Your clients book.<br><span>You stay sorted.</span></h1>
+        <p>A WhatsApp bot that handles bookings, cancellations, and rescheduling for your business. No app. No website. No missed calls. Just WhatsApp.</p>
+        <a href="https://wa.me/353896161059?text=Hey%2C%20I%27m%20interested%20in%20Sorted%20for%20my%20business" class="hero-cta" target="_blank" rel="noopener">
+            Get Sorted
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+    </section>
+
+    <section class="phone-section">
+        <div class="phone">
+            <div class="phone-header">
+                <div class="phone-avatar">S</div>
+                <div>
+                    <div class="phone-name">Stompo's Barbershop</div>
+                    <div class="phone-sub">Online</div>
+                </div>
+            </div>
+            <div class="chat">
+                <div class="msg msg-out">Hey, can I book in for Saturday?</div>
+                <div class="msg msg-in">Well bro! Here's what's free on Saturday: 9:00am, 10:00am, 11:00am, 1:00pm. What suits?</div>
+                <div class="msg msg-out">11 please</div>
+                <div class="msg msg-in">And what's the name bro?</div>
+                <div class="msg msg-out">Dave</div>
+                <div class="msg msg-in">Sorted Dave! You're booked in for Saturday at 11:00am. See ya then bro!</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how">
+        <h2>How it works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h3>Client texts your number</h3>
+                <p>They just WhatsApp your business number like they would a mate. No downloads, no sign-ups.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h3>Bot handles the booking</h3>
+                <p>Picks the day, picks the time, confirms the appointment. All in a natural conversation.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h3>You see it on your sheet</h3>
+                <p>Every booking, cancellation, and reschedule appears live on your Google Sheet. Full control.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <h2>Why businesses love it</h2>
+        <div class="benefit-grid">
+            <div class="benefit">
+                <div class="benefit-icon">24/7</div>
+                <h3>Always on</h3>
+                <p>Clients can book at 11pm on a Sunday. The bot never sleeps, never misses a message.</p>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">0</div>
+                <h3>Zero effort for clients</h3>
+                <p>No app to download. No account to create. Everyone already has WhatsApp.</p>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">60s</div>
+                <h3>Booked in under a minute</h3>
+                <p>Day, time, name, done. Faster than a phone call. Faster than any website.</p>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">X</div>
+                <h3>Cancellations handled</h3>
+                <p>Clients can cancel or reschedule anytime. You get notified instantly.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"Game changer. No more missed bookings, no more lads messaging at all hours that I have to reply to. It just handles it."</blockquote>
+        <cite>- Stompo's Barbershop, Cork</cite>
+    </section>
+
+    <section class="pricing">
+        <h2>Simple pricing</h2>
+        <p class="sub">No contracts. Cancel anytime.</p>
+        <div class="price-card">
+            <div class="price">&euro;79</div>
+            <div class="price-period">per month</div>
+            <ul class="price-features">
+                <li>WhatsApp booking bot for your business</li>
+                <li>Bookings, cancellations &amp; rescheduling</li>
+                <li>Live Google Sheet with all your bookings</li>
+                <li>WhatsApp notifications to you</li>
+                <li>Update your schedule anytime</li>
+                <li>Setup fee included</li>
+            </ul>
+            <a href="https://wa.me/353896161059?text=Hey%2C%20I%27m%20interested%20in%20Sorted%20for%20my%20business" class="price-cta" target="_blank" rel="noopener">Get Sorted</a>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Sorted. Built in Ireland. <a href="https://wa.me/353896161059?text=Hey%2C%20I%20have%20a%20question%20about%20Sorted" target="_blank" rel="noopener">Contact us</a>
+    </footer>
+
+</body>
+</html>
